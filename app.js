@@ -16,42 +16,84 @@
   ready.then(()=>{
     if(shared) { $('#show-saved').hidden=true; $('.demo-note').textContent='Tu solicitud se enviará a recepción para su confirmación.'; }
   });
-  async function refreshTimes() {
-    const current=++request, previous=time.value, d=date.value, svc=service.value;
-    time.replaceChildren(new Option('Selecciona',''));
-    if(!d || !svc) return;
-    await ready;
-    let times=[];
-    if(shared) {
-      try {
-        const res=await fetch('/api/availability?'+new URLSearchParams({date:d,service:svc}));
-        if(!res.ok) throw Error();
-        times=(await res.json()).times;
-      } catch { if(current===request) time.options[0].textContent='No se pudo consultar'; return; }
-    } else {
-      const length=duration[svc];
-      times=AureaHours.slots(d,length).filter(t=>{
-        const m=minutes(t);
-        return !bookings.some(b=>b.date===d && m<minutes(b.time)+duration[b.service] && m+length>minutes(b.time));
-      });
-    }
-    if(current!==request) return;
-    times.forEach(t=>time.add(new Option(t,t)));
-    if(times.includes(previous)) time.value=previous;
-    if(!times.length) time.options[0].textContent='Sin horarios disponibles';
+  const hint=document.createElement('p');
+  hint.className='muted'; hint.setAttribute('aria-live','polite');
+  const next=document.createElement('button');
+  next.type='button'; next.className='text-btn'; next.textContent='Buscar próximo horario'; next.hidden=true;
+  time.closest('.form-row').after(hint,next);
+  function addDays(d,n) {
+    const x=new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+n);
+    return x.toISOString().slice(0,10);
   }
+  async function available(d,svc) {
+    await ready;
+    if(shared) {
+      const res=await fetch('/api/availability?'+new URLSearchParams({date:d,service:svc}));
+      if(!res.ok) throw Error('No se pudo consultar la disponibilidad.');
+      return (await res.json()).times;
+    }
+    const length=duration[svc];
+    return AureaHours.slots(d,length).filter(t=>{
+      const m=minutes(t);
+      return !bookings.some(b=>b.date===d && m<minutes(b.time)+duration[b.service] && m+length>minutes(b.time));
+    });
+  }
+  function displayTimes(times) {
+    time.replaceChildren(new Option(times.length?'Elige una hora':'Sin horarios disponibles',''));
+    times.forEach(t=>time.add(new Option(t,t)));
+    hint.textContent=times.length?'Selecciona una hora disponible.':'No hay citas disponibles ese día.';
+    next.hidden=!!times.length;
+  }
+  async function refreshTimes() {
+    const current=++request, d=date.value, svc=service.value;
+    time.replaceChildren(new Option('Selecciona','')); next.hidden=true;
+    if(!d || !svc) {hint.textContent='Elige un tratamiento para consultar horarios.';return;}
+    hint.textContent='Consultando horarios…';
+    try {
+      const times=await available(d,svc);
+      if(current===request) displayTimes(times);
+    } catch {
+      if(current===request) {hint.textContent='No se pudieron consultar los horarios. Intenta de nuevo.';next.hidden=false;}
+    }
+  }
+  async function findNext() {
+    const svc=service.value;
+    if(!svc) return;
+    const current=++request, start=date.value || AureaHours.today();
+    time.replaceChildren(new Option('Consultando…','')); next.hidden=true;
+    hint.textContent='Buscando la próxima cita disponible…';
+    try {
+      for(let i=0;i<30;i++) {
+        const d=addDays(start,i);
+        if(!AureaHours.ranges(d).length) continue;
+        const times=await available(d,svc);
+        if(current!==request) return;
+        if(times.length) {
+          date.value=d; displayTimes(times);
+          hint.textContent='Próxima fecha disponible: '+formatDate(d)+'. Elige una hora.';
+          return;
+        }
+      }
+      if(current===request) {displayTimes([]);hint.textContent='No hay citas disponibles en los próximos 30 días.';}
+    } catch {
+      if(current===request) {hint.textContent='No se pudieron consultar los horarios. Intenta de nuevo.';next.hidden=false;}
+    }
+  }
+  next.addEventListener('click',findNext);
   function openBooking(selected='') {
     $('#chat-panel').hidden=true; form.hidden=false; form.reset();
     $('#booking-result').hidden=true; $('#saved-list').hidden=true;
     date.min=AureaHours.today(); date.value=date.min; service.value=selected;
-    refreshTimes(); if(!booking.open) booking.showModal();
+    if(selected) findNext(); else refreshTimes();
+    if(!booking.open) booking.showModal();
     $('.header nav').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded','false');
   }
   all('[data-book]').forEach(b=>b.addEventListener('click',()=>openBooking()));
   all('[data-service]').forEach(b=>b.addEventListener('click',()=>openBooking(b.dataset.service)));
+  booking.addEventListener('close',()=>{request++;});
   $('[data-close]').addEventListener('click',()=>booking.close());
   booking.addEventListener('click',e=>{ if(e.target===booking) { const r=booking.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) booking.close(); } });
-  date.addEventListener('change',refreshTimes); service.addEventListener('change',refreshTimes);
+  date.addEventListener('change',refreshTimes); service.addEventListener('change',()=>service.value?findNext():refreshTimes());
   form.addEventListener('submit',async e=>{
     e.preventDefault(); if(!form.reportValidity()) return;
     await ready;
