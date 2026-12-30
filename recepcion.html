@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recepción | Áurea Spa</title><link rel="stylesheet" href="style.css"></head>
+<body class="reception">
+<header class="header"><div class="nav-wrap"><a class="brand" href="/"><span class="reception-brand">Áurea <small>SPA &amp; WELLNESS</small></span></a><span class="staff-label">Recepción</span><a class="btn dark" href="/">Web de clientes</a></div></header>
+<main class="section reception-main">
+<div class="eyebrow"><span></span> GESTIÓN DE CITAS</div>
+<h1>Panel de <em>recepción</em></h1>
+<p class="muted">Consulta quién reservó y gestiona las solicitudes de los clientes.</p>
+<div class="stats"><div><small>Pendientes</small><strong id="pending">0</strong></div><div><small>Confirmadas</small><strong id="confirmed">0</strong></div><div><small>Canceladas</small><strong id="cancelled">0</strong></div></div>
+<div class="panel-toolbar"><h2>Reservas</h2><label>Filtrar por estado <select id="filter"><option value="">Todas</option><option>Pendiente</option><option>Confirmada</option><option>Cancelada</option></select></label><button id="reload" class="btn dark">Actualizar</button></div>
+<p id="notice" class="muted" aria-live="polite"></p>
+<div id="reservation-list" class="reservation-list"></div>
+<p class="demo-note">Panel de prueba. Usa nombres ficticios. Para uso real se requiere acceso exclusivo del personal.</p>
+</main><script src="recepcion.js"></script>
+</body></html>
+

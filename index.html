@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2eb">
+<title>Áurea Spa | Santuario de bienestar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="lotus" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M32 39C18 31 22 14 32 4c10 10 14 27 0 35Z"/><path d="M31 39C15 39 9 26 9 14c12 2 21 10 23 25M33 39c16 0 22-13 22-25-12 2-21 10-23 25"/><path d="M30 40C14 44 5 35 2 25c12-1 22 5 29 15M34 40c16 4 25-5 28-15-12-1-22 5-29 15"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></g></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 10 10 0 0 1-4-.8L3 21l1.7-5A8.5 8.5 0 1 1 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h.1m4 0h.1m4 0h.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<header class="header">
+<div class="nav-wrap">
+<a class="brand" href="#inicio" aria-label="Áurea Spa, inicio"><svg><use href="#lotus"/></svg><span>Áurea <small>SPA &amp; WELLNESS</small></span></a>
+<nav id="nav" aria-label="Navegación principal">
+<a class="active" href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#experiencia">Experiencia</a><button class="nav-chat" data-chat>Mensajería</button>
+</nav>
+<button class="btn dark nav-book" data-book><svg><use href="#calendar"/></svg> Reservar cita</button>
+<button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</div>
+</header>
+<main><div class="test-banner">Versión de prueba · Usa nombres ficticios al reservar.</div>
+<section id="inicio" class="hero">
+<div class="hero-inner">
+<div class="eyebrow light"><span></span> SANTUARIO DE BIENESTAR</div>
+<h1>Un espacio para<br><em>volver a ti.</em></h1>
+<p>Descubre rituales de bienestar pensados para regalarte una pausa, renovar energías y encontrar equilibrio.</p>
+<div class="hero-actions"><button class="btn gold" data-book>Reservar mi experiencia <svg><use href="#arrow"/></svg></button><a class="btn outline" href="#tratamientos">Explorar tratamientos</a></div>
+</div>
+<div class="hero-caption"><span class="caption-line"></span> ÁUREA SPA <i></i> EL ARTE DE LA CALMA</div>
+</section>
+<section class="treatments section" id="tratamientos">
+<div class="section-heading"><div><div class="eyebrow"><span></span> NUESTRO MENÚ</div><h2>Tratamientos <em>destacados</em></h2></div><p>Una selección de experiencias para consentirte de principio a fin.</p></div>
+<div class="cards">
+<article class="card"><div class="card-photo"><img src="assets/massage.jpg" alt="Masaje con piedras calientes" loading="lazy"/><span class="tag">Más solicitado</span></div><div class="card-body"><div class="card-meta"><svg><use href="#clock"/></svg> 60 min</div><h3>Masaje de piedras</h3><p>Calor y movimientos suaves para una relajación profunda.</p><div class="card-bottom"><strong>$1,200 <small>MXN</small></strong><button data-service="Masaje de piedras" class="text-btn">Reservar <svg><use href="#arrow"/></svg></button></div></div></article>
+<article class="card"><div class="card-photo"><img src="assets/facial.jpg" alt="Tratamiento facial de cuidado de la piel" loading="lazy"/></div><div class="card-body"><div class="card-meta"><svg><use href="#clock"/></svg> 50 min</div><h3>Facial luminoso</h3><p>Un cuidado facial hidratante para una piel fresca y luminosa.</p><div class="card-bottom"><strong>$950 <small>MXN</small></strong><button data-service="Facial luminoso" class="text-btn">Reservar <svg><use href="#arrow"/></svg></button></div></div></article>
+<article class="card"><div class="card-photo"><img src="assets/ritual.jpg" alt="Ritual de bienestar y masaje" loading="lazy"/></div><div class="card-body"><div class="card-meta"><svg><use href="#clock"/></svg> 90 min</div><h3>Ritual Áurea</h3><p>Una experiencia sensorial completa para desconectar.</p><div class="card-bottom"><strong>$1,850 <small>MXN</small></strong><button data-service="Ritual Áurea" class="text-btn">Reservar <svg><use href="#arrow"/></svg></button></div></div></article>
+</div>
+</section>
+<section class="experience" id="experiencia"><div class="experience-photo"><img src="assets/hero.jpg" alt="Detalles de un ritual de spa" loading="lazy"/></div><div class="experience-copy"><div class="eyebrow"><span></span> LA EXPERIENCIA</div><h2>El lujo de <em>hacer una pausa.</em></h2><p>En Áurea cuidamos cada detalle para que tu visita sea tranquila y personal. Nuestro equipo te ayuda a elegir el ritual ideal para ti.</p><button class="btn dark" data-chat><svg><use href="#chat"/></svg> Hablar con recepción</button></div></section>
+</main>
+<footer><a class="brand" href="#inicio"><svg><use href="#lotus"/></svg><span>Áurea <small>SPA &amp; WELLNESS</small></span></a><p>© <span id="year"></span> Áurea Spa · Bienestar en cada detalle</p><button data-book class="text-btn">Reservar cita <svg><use href="#arrow"/></svg></button></footer>
+<button class="chat-launch" data-chat aria-label="Abrir mensajería"><svg><use href="#chat"/></svg><span>Mensajes</span><i></i></button>
+<dialog id="booking" aria-labelledby="booking-title"><div class="dialog-head"><div class="eyebrow"><span></span> RESERVAS</div><button class="icon-btn" data-close aria-label="Cerrar"><svg><use href="#close"/></svg></button></div>
+<h2 id="booking-title">Reserva tu <em>experiencia</em></h2><p class="muted">Elige tu tratamiento y el horario que prefieras.</p>
+<form id="booking-form">
+<label>Tratamiento<select id="service" required><option value="">Selecciona un tratamiento</option><option>Masaje de piedras</option><option>Facial luminoso</option><option>Ritual Áurea</option></select></label>
+<div class="form-row"><label>Fecha<input type="date" id="date" required></label><label>Horario<select id="time" required><option value="">Selecciona</option></select></label></div>
+<label>Tu nombre<input id="guest" autocomplete="name" placeholder="Nombre completo" required maxlength="80"></label>
+<button class="btn dark full" type="submit">Guardar reserva <svg><use href="#arrow"/></svg></button>
+</form><div id="booking-result" hidden></div><button class="text-btn saved-link" id="show-saved">Ver mis reservas</button><div id="saved-list" hidden></div>
+<p class="demo-note">Versión de demostración · Los datos se guardan en este navegador.</p>
+</dialog>
+<aside id="chat-panel" hidden aria-label="Mensajería del spa">
+<div class="chat-head"><div class="chat-mark"><svg><use href="#lotus"/></svg></div><div><strong>Recepción Áurea</strong><small><i></i> Asistente virtual</small></div><button class="icon-btn" id="close-chat" aria-label="Cerrar mensajería"><svg><use href="#close"/></svg></button></div>
+<div id="messages" aria-live="polite"></div><div class="quick"><button data-message="¿Qué tratamientos ofrecen?">Tratamientos</button><button data-message="Quiero reservar una cita">Reservar</button></div>
+<form id="chat-form"><input id="message" placeholder="Escribe tu mensaje…" aria-label="Tu mensaje" maxlength="500" required><button class="send" aria-label="Enviar mensaje"><svg><use href="#arrow"/></svg></button></form>
+<p class="chat-note">Chat de demostración · Guardado local</p>
+</aside>
+<script src="app.js"></script>
+</body></html>
+
