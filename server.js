@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const root = __dirname;
+const hours = require('./horarios.js');
 const dataFile = process.env.AUREA_DATA_FILE || path.join(root,'reservas-datos.json');
 const lengths = {'Masaje de piedras':60,'Facial luminoso':50,'Ritual Áurea':90};
 const dateKey = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -12,13 +13,10 @@ function save(rows) { fs.writeFileSync(dataFile,JSON.stringify(rows,null,2)); }
 function validDate(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d+'T12:00:00').getTime()) && dateKey(new Date(d+'T12:00:00'))===d; }
 function slots(date,service,rows) {
   if (!validDate(date) || !lengths[service]) return [];
-  const now=new Date(), today=dateKey(now), length=lengths[service], out=[];
-  for(let m=540;m+length<=1140;m+=30) {
-    if(date<today || (date===today && m<=now.getHours()*60+now.getMinutes())) continue;
-    if(rows.some(b=>b.date===date && b.status!=='Cancelada' && m<mins(b.time)+lengths[b.service] && m+length>mins(b.time))) continue;
-    out.push(formatTime(m));
-  }
-  return out;
+  return hours.slots(date,lengths[service]).filter(t=>{
+    const m=mins(t);
+    return !rows.some(b=>b.date===date && b.status!=='Cancelada' && m<mins(b.time)+lengths[b.service] && m+lengths[service]>mins(b.time));
+  });
 }
 function reply(res,status,obj) { res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj)); }
 async function body(req) {
@@ -45,7 +43,7 @@ http.createServer(async(req,res)=>{
       item.status=b.status;save(rows);return reply(res,200,item);
     }
     let file=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname.slice(1));
-    if(req.method!=='GET' || !(/^(index\.html|recepcion\.html|style\.css|app\.js|recepcion\.js|assets\/[a-zA-Z0-9-]+\.(jpg|ttf))$/.test(file))) {res.writeHead(404);return res.end();}
+    if(req.method!=='GET' || !(/^(index\.html|recepcion\.html|style\.css|app\.js|horarios\.js|recepcion\.js|assets\/[a-zA-Z0-9-]+\.(jpg|ttf))$/.test(file))) {res.writeHead(404);return res.end();}
     const full=path.join(root,file);
     if(!fs.existsSync(full)) {res.writeHead(404);return res.end();}
     res.writeHead(200,{'Content-Type':types[path.extname(full)]||'application/octet-stream'});fs.createReadStream(full).pipe(res);

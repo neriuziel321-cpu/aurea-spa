@@ -30,3 +30,8 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--paper);c
 @media(max-width:620px){.reception .staff-label{display:none}.reception .nav-wrap{gap:8px}.reception .nav-wrap .btn{font-size:11px;padding:0 10px}.stats{gap:6px}.stats>div{padding:10px}.stats small{font-size:11px}.stats strong{font-size:32px}}
 
 .test-banner{background:#e9dfcd;color:#55482f;text-align:center;padding:6px 12px;font-size:11px;font-weight:700}
+
+.hours-strip{max-width:1510px;margin:auto;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#e9e3d7;border-bottom:1px solid var(--line)}
+.hours-title{display:flex;align-items:center;gap:10px}.hours-title>svg{width:27px;height:27px;color:#84704d}.hours-title .eyebrow{font-size:8px}.hours-title h2{font-size:29px;line-height:1.05;letter-spacing:-.025em}
+.hours-day{display:flex;flex-direction:column;gap:4px;font-size:12px}.hours-day span,.hours-strip>small{color:var(--muted)}.hours-strip>small{font-size:10px}
+@media(max-width:620px){.hours-strip{padding:17px 5%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.hours-title,.hours-strip>small{grid-column:1/-1}.hours-day:first-of-type{grid-column:1/-1}}

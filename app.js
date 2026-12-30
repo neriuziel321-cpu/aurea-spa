@@ -29,12 +29,11 @@
         times=(await res.json()).times;
       } catch { if(current===request) time.options[0].textContent='No se pudo consultar'; return; }
     } else {
-      const now=new Date(), today=localDate(now), length=duration[svc];
-      for(let m=540;m+length<=1140;m+=30) {
-        if(d<today || (d===today && m<=now.getHours()*60+now.getMinutes())) continue;
-        if(bookings.some(b=>b.date===d && m<minutes(b.time)+duration[b.service] && m+length>minutes(b.time))) continue;
-        times.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
-      }
+      const length=duration[svc];
+      times=AureaHours.slots(d,length).filter(t=>{
+        const m=minutes(t);
+        return !bookings.some(b=>b.date===d && m<minutes(b.time)+duration[b.service] && m+length>minutes(b.time));
+      });
     }
     if(current!==request) return;
     times.forEach(t=>time.add(new Option(t,t)));
@@ -44,7 +43,7 @@
   function openBooking(selected='') {
     $('#chat-panel').hidden=true; form.hidden=false; form.reset();
     $('#booking-result').hidden=true; $('#saved-list').hidden=true;
-    date.min=localDate(new Date()); date.value=date.min; service.value=selected;
+    date.min=AureaHours.today(); date.value=date.min; service.value=selected;
     refreshTimes(); if(!booking.open) booking.showModal();
     $('.header nav').classList.remove('open'); $('.menu-toggle').setAttribute('aria-expanded','false');
   }
@@ -106,7 +105,7 @@
     if (/reserv|cita|agendar/.test(q)) reply='Puedes reservar desde el botón «Reservar cita». Elige un tratamiento, una fecha y un horario disponible.';
     else if (/precio|cuanto|costo|cuesta/.test(q)) reply='Nuestros precios de muestra son $1,200 MXN por masaje de piedras, $950 MXN por facial luminoso y $1,850 MXN por Ritual Áurea.';
     else if (/tratamiento|servicio|ritual|masaje|facial/.test(q)) reply='Ofrecemos masaje de piedras (60 min), facial luminoso (50 min) y Ritual Áurea (90 min). Puedes ver los detalles en Tratamientos.';
-    else if (/horario|hora|abren/.test(q)) reply='En esta demostración puedes elegir horarios entre las 9:00 y las 19:00, según la duración y disponibilidad.';
+    else if (/horario|hora|abren/.test(q)) reply='Atendemos de lunes a viernes de 9:00 a 14:00 y de 15:00 a 19:00. Sábados de 10:00 a 16:00. Domingos cerrados. Hora de Ciudad de México.';
     else if (/hola|buenos|buenas/.test(q)) reply='¡Hola! ¿Te gustaría conocer nuestros tratamientos o reservar una cita?';
     chat.push({role:'user',text:msg},{role:'bot',text:reply}); chat=chat.slice(-100);storage.write('aurea-chat',chat);renderChat();
   }
